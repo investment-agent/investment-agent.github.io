@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>歡迎來到投資特工 — 投資特工</title>
+    <meta name="description" content="一個關於用 AI Agent 投資的實驗。記錄我用 LLM 進行投資分析的方法、市場追蹤的筆記，以及打造智能決策系統的過程。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="reading-progress"></div>
+
+<div class="grain"></div>
+<div class="vignette"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- ===== Navigation ===== -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="../index.html" class="nav-logo">
+            <span class="logo-mark">投資特工</span>
+            <span class="logo-sub">Investment Agent</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="../index.html">首頁</a></li>
+            <li><a href="../blog.html">文章</a></li>
+            <li><a href="../about.html">關於</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle">☰</button>
+    </div>
+</nav>
+
+<!-- ===== Post Hero ===== -->
+<header class="post-hero">
+    <div class="post-hero-inner">
+        <span class="label">AI 投資</span>
+        <h1>歡迎來到<em>投資特工</em></h1>
+        <p class="lede">這不是另一個推薦股票的地方。這是一場用 AI Agent 重新定義投資的實驗 — 從零開始，到打造一套屬於自己的智能決策系統。</p>
+        <div class="post-meta-row">
+            <span class="mono">2026.07.01</span>
+            <span>·</span>
+            <span>5 min read</span>
+            <span>·</span>
+            <span>投資特工</span>
+        </div>
+    </div>
+</header>
+
+<!-- ===== Post Body ===== -->
+<div class="post-layout">
+<article class="post-body">
+    <p>你好，我是投資特工。這個部落格記錄了我用 AI Agent 投資的完整旅程 — 從零開始，到打造一套屬於自己的智能投資系統。</p>
+
+    <h2>為什麼是 <em>AI 投資</em>？</h2>
+    <p>傳統投資靠直覺、靠消息、靠看線圖。現代投資靠數據、靠模型。而我相信，<em>未來的投資會靠 AI Agent</em> — 能夠 24 小時不眠不休地分析財報、追蹤新聞、監控持倉的智能助手。</p>
+    <p>這不是科幻。2026 年的現在，LLM（大型語言模型）已經可以：</p>
+    <ul>
+        <li>模擬巴菲特、芒格等大師的投資思維來分析公司</li>
+        <li>一次讀完數百頁財報，提取關鍵數據</li>
+        <li>即時追蹤市場新聞，辨識重要訊號</li>
+        <li>系統化篩選符合條件的標的</li>
+    </ul>
+
+    <div class="pull-quote">
+        「傳統投資靠直覺，現代投資靠數據，未來投資靠 AI Agent。」
+    </div>
+
+    <h2>我會分享<em>什麼</em>？</h2>
+    <p>這個部落格不是推薦股票的地方。我會分享的是<em>方法</em> — 如何用 AI 工具做更好的投資決策。</p>
+
+    <h3>主要內容方向</h3>
+    <table>
+        <thead>
+            <tr><th>分類</th><th>內容</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>AI 投資</td><td>用 LLM 做公司分析、財報解讀的方法</td></tr>
+            <tr><td>AI Agent</td><td>打造智能投資助手的架構與實作</td></tr>
+            <tr><td>市場資訊</td><td>AI 驅動的市場趨勢分析</td></tr>
+            <tr><td>教學</td><td>從零開始的 AI 投資工具指南</td></tr>
+        </tbody>
+    </table>
+
+    <h2>核心理念</h2>
+    <blockquote>
+        找到好公司，然後拿著。AI 幫你找到好公司，紀律幫你拿著。
+        <cite>— 投資特工</cite>
+    </blockquote>
+    <p>我不追求短期暴利。段永平說得好：「錢是做對事情的副產品。」盯著目標金額會讓你做傻事，盯著好生意，錢可能反而來了。</p>
+    <p>AI Agent 是工具，不是魔法。它能幫你更系統化地思考、更理性地決策，但最終的判斷還是在你手上。</p>
+
+    <h2>開始<em>吧</em></h2>
+    <p>如果你也對用 AI 投資有興趣，歡迎訂閱電子報，我會不定時更新文章。讓我們一起探索 AI 投資的未來。</p>
+</article>
+    <aside class="toc-sidebar">
+        <div class="toc-title">目錄</div>
+        <div class="toc-list" id="tocList"></div>
+    </aside>
+</div>
+
+<!-- ===== Post End ===== -->
+<div class="post-end">
+    <div class="post-end-mark">§</div>
+    <div class="post-tags">
+        <span class="post-tag">AI 投資</span>
+        <span class="post-tag">AI Agent</span>
+    </div>
+</div>
+
+<!-- ===== Share ===== -->
+<div class="share-block">
+    <span class="share-label">分享</span>
+    <div class="share-buttons">
+        <button class="share-btn" data-share="twitter" aria-label="分享到 Twitter/X">X</button>
+        <button class="share-btn" data-share="facebook" aria-label="分享到 Facebook">f</button>
+        <button class="share-btn" data-share="linkedin" aria-label="分享到 LinkedIn">in</button>
+        <button class="share-btn" data-share="copy" aria-label="複製連結">link</button>
+    </div>
+</div>
+
+<!-- ===== Post Nav ===== -->
+<div class="post-nav">
+    <a href="#" style="visibility:hidden;">
+        <span class="nav-label">← 上一篇</span>
+        <span class="nav-title">這是第一篇文章</span>
+    </a>
+    <a href="investment-agent-engine.html">
+        <span class="nav-label">下一篇 →</span>
+        <span class="nav-title">投資特工引擎：用四個 AI 代理人模擬巴菲特、芒格、彼得·林奇與格雷厄姆</span>
+    </a>
+</div>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <span class="logo-mark">投資特工</span>
+                <p>用 AI Agent 重新定義投資。分享智能投資方法、市場資訊與 AI 驅動的投資策略。</p>
+            </div>
+            <div class="footer-col">
+                <h4>導覽</h4>
+                <ul>
+                    <li><a href="../index.html">首頁</a></li>
+                    <li><a href="../blog.html">文章</a></li>
+                    <li><a href="../about.html">關於</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>分類</h4>
+                <ul>
+                    <li><a href="../blog.html?tag=ai">AI 投資</a></li>
+                    <li><a href="../blog.html?tag=agent">AI Agent</a></li>
+                    <li><a href="../blog.html?tag=market">市場資訊</a></li>
+                    <li><a href="../blog.html?tag=tutorial">教學</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>關注</h4>
+                <ul>
+                    <li><a href="#">GitHub</a></li>
+                    <li><a href="#">Twitter / X</a></li>
+                    <li><a href="#">RSS</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 投資特工 Investment Agent</span>
+            <span class="mono">v2.0 · noir editorial</span>
+        </div>
+    </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop">↑</button>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

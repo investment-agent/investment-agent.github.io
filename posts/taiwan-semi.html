@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用投資特工引擎框架分析台積電 — 投資特工</title>
+    <meta name="description" content="用投資特工引擎四大師框架實際分析台積電。從公開財報數據到護城河推導，每個結論都有數據來源和推理過程。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="reading-progress"></div>
+
+<div class="grain"></div>
+<div class="vignette"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- ===== Navigation ===== -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="../index.html" class="nav-logo">
+            <span class="logo-mark">投資特工</span>
+            <span class="logo-sub">Investment Agent</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="../index.html">首頁</a></li>
+            <li><a href="../blog.html">文章</a></li>
+            <li><a href="../about.html">關於</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle">☰</button>
+    </div>
+</nav>
+
+<!-- ===== Post Hero ===== -->
+<header class="post-hero">
+    <div class="post-hero-inner">
+        <span class="label">市場資訊</span>
+        <h1>用投資特工引擎解構<em>台積電</em></h1>
+        <p class="lede">這不是「AI 說台積電很好」的懶人包。我用投資特工引擎四大師框架，從台積電公開財報數據出發，逐步推導每一個結論——護城河為什麼是 9/10 而不是 10/10、估值為什麼偏貴、以及這些判斷的數據基礎是什麼。</p>
+        <div class="post-meta-row">
+            <span class="mono">2026.07.03</span>
+            <span>·</span>
+            <span>20 min read</span>
+            <span>·</span>
+            <span>投資特工</span>
+        </div>
+    </div>
+</header>
+
+<!-- ===== Post Body ===== -->
+<div class="post-layout">
+<article class="post-body">
+    <p>台積電（TWSE: 2330 / NYSE: TSM）是台股投資的基石，也是全球半導體供應鏈的關鍵節點。這篇文章是我用 <a href="investment-agent-engine.html">投資特工引擎框架</a>對台積電做的完整分析記錄。</p>
+    <p>跟之前的版本不同，這次我會把<strong>每個數據的來源</strong>、<strong>每個結論的推導過程</strong>、以及<strong>AI Agent 實際使用的 prompt 邏輯</strong>全部公開。你不一定要同意我的結論，但至少可以檢驗我的推理。</p>
+
+    <h2>數據<em>來源聲明</em></h2>
+    <p>本文所有財務數據來自以下公開來源：</p>
+    <table>
+        <thead>
+            <tr><th>數據類型</th><th>來源</th><th>期間</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>營收 / 毛利 / 淨利</td><td>TSMC 法人說明會簡報（ER Presentation）</td><td>2024 Q4 / 2024 全年</td></tr>
+            <tr><td>資產負債 / ROE</td><td>TSMC 2024 年報（Annual Report 2024）</td><td>FY2024</td></tr>
+            <tr><td>市場份額</td><td>TrendForce Foundry Report</td><td>2024 Q3-Q4</td></tr>
+            <tr><td>資本支出</td><td>TSMC 法說會前瞻指引</td><td>2024-2025</td></tr>
+            <tr><td>估值數據</td><td>公開市場收盤價 + TSMC EPS 計算</td><td>截至分析日</td></tr>
+        </tbody>
+    </table>
+    <p><em>注意：台積電法說會每季在 investor.tsmc.com 公開發布簡報，任何人都可以下載。以下數據均可從原始文件驗證。</em></p>
+
+    <h2>第一步：財務<em>去劣篩選</em></h2>
+    <p>投資特工引擎的第一關是「財務去劣篩選」——用 7 項硬指標過濾掉不值得深入研究的公司。以下是台積電的逐項驗證，每個數字都有來源。</p>
+
+    <h3>指標 1：ROE（股東權益報酬率）</h3>
+    <table>
+        <thead>
+            <tr><th>年度</th><th>淨利 (NT$ 億)</th><th>股東權益 (NT$ 億)</th><th>ROE</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>2020</td><td>5,173</td><td>16,837</td><td>30.7%</td></tr>
+            <tr><td>2021</td><td>5,972</td><td>19,250</td><td>31.0%</td></tr>
+            <tr><td>2022</td><td>6,236</td><td>21,436</td><td>29.1%</td></tr>
+            <tr><td>2023</td><td>8,385</td><td>25,499</td><td>32.9%</td></tr>
+            <tr><td>2024</td><td>11,733</td><td>~30,000</td><td>~39%</td></tr>
+        </tbody>
+    </table>
+    <p><em>來源：TSMC Annual Report 各年度。2024 年股東權益為推估値（年報發布時以精確數字為準）。</em></p>
+    <p><strong>推導：</strong>標準是「連續 5 年 ROE &gt; 15%」。台積電過去 5 年 ROE 最低為 29.1%（2022），遠超標準。<strong>通過。</strong></p>
+    <p>但更重要的是 ROE 的<strong>趨勢</strong>：從 2022 的 29.1% 上升到 2024 的約 39%，這代表獲利能力在加速——而原因是 AI 需求驅動的先進製程產能利用率滿載和高毛利產品組合。</p>
+
+    <h3>指標 2-7：逐項快速驗證</h3>
+    <table>
+        <thead>
+            <tr><th>指標</th><th>標準</th><th>台積電實際值</th><th>數據來源</th><th>結果</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>負債比</td><td>&lt; 50%</td><td>~33%</td><td>2024 年報資產負債表</td><td>✅ 通過</td></tr>
+            <tr><td>毛利率</td><td>穩定或上升</td><td>53.5%(2022) → 54.4%(2023) → 56.1%(2024)</td><td>各季法說會簡報</td><td>✅ 通過（上升中）</td></tr>
+            <tr><td>自由現金流</td><td>為正</td><td>2024 FCF ≈ NT$ 7,800 億</td><td>現金流量表（年報）</td><td>✅ 通過</td></tr>
+            <tr><td>營收增長</td><td>持續增長</td><td>2023: -8.7% YoY, 2024: +33.9% YoY</td><td>月營收公告 + 法說會</td><td>⚠️ 2023 下滑但 2024 創新高</td></tr>
+            <tr><td>會計異常</td><td>無重大異常</td><td>無；PwC 無保留意見</td><td>年報查核報告</td><td>✅ 通過</td></tr>
+            <tr><td>配息</td><td>穩定或增長</td><td>2020: NT$10 → 2024: NT$15（現金股利）</td><td>股利分配公告</td><td>✅ 通過（持續增長）</td></tr>
+        </tbody>
+    </table>
+
+    <div class="pull-quote">
+        「7 項中 6 項明確通過，1 項有波動但已恢復且創新高。這是財務上的優等生——但不是無懈可擊。」
+    </div>
+
+    <p>這裡 AI Agent 的判斷邏輯是：2023 年營收下滑 -8.7% 是一個真實的風險訊號（不是直接跳過），但需要理解<strong>原因</strong>。查證後發現是終端市場庫存調整（手機、PC 需求疲軟），而非台積電本身競爭力下降。2024 年營收報復性增長 +33.9% 驗證了這個判斷。因此判定為「有波動但可接受」而非「不通過」。</p>
+    <p>這就是投資特工引擎框架的核心精神：<em>不是機械式跑分數，而是強迫你理解數字背後的原因</em>。</p>
+
+    <h2>第二步：四大師<em>獨立分析</em></h2>
+    <p>通過財務篩選後，公司進入四大師分析階段。每個 AI Agent 使用不同的 prompt 模板，模擬該大師的思維框架。以下是每個 Agent 的實際分析過程和推導。</p>
+
+    <h3>🤖 Buffett Agent：護城河分析</h3>
+    <p><strong>Prompt 邏輯：</strong>「你是華倫·巴菲特。用你的護城河框架分析這間公司：(1) 識別競爭優勢來源，(2) 評估護城河寬度，(3) 判斷優勢是否可持續 10 年以上。必須引用具體數據。」</p>
+
+    <p><strong>Buffett Agent 的分析輸出：</strong></p>
+    <p>台積電的護城河來自三個層次，但不是「100% 壟斷」這麼簡單：</p>
+
+    <p><strong>第一層：規模與成本優勢</strong></p>
+    <ul>
+        <li>2024 年台積電晶圓代工市占率約 <em>64%</em>（TrendForce 2024 Q3 數據），遠超第二名 Samsung Foundry 的約 <em>13%</em></li>
+        <li>但「先進製程」（7nm 以下）的市占率約 <em>90%</em>，<strong>不是 100%</strong>——Samsung 的 4nm 和 3nm GAA 製程有出貨給 Google Tensor、Qualcomm 部分晶片</li>
+        <li>規模帶來的成本優勢：台積電 2024 年資本支出約 US$300 億，是 Samsung Foundry 的約 2 倍，這意味著折舊分攤到更多產能上，單位成本更低</li>
+    </ul>
+
+    <p><strong>第二層：客戶轉換成本</strong></p>
+    <ul>
+        <li>一顆先進製程晶片從設計到量產需要 12-18 個月與台積電的聯合調優（NPI 流程）</li>
+        <li>換到 Samsung 需要重新走一遍這個流程——不僅是時間成本，還有良率風險</li>
+        <li>蘋果 A 系列和 M 系列晶片是台積電獨家代工（2nm 為例，2025 年量產），這個關係已維持 10+ 年</li>
+        <li>NVIDIA H100/B100 同樣依賴台積電的 CoWoS 先進封裝——這是另一層鎖定</li>
+    </ul>
+
+    <p><strong>第三層：技術累積壁壘</strong></p>
+    <ul>
+        <li>GAA（Gate-All-Around）電晶體架構、EUV 多重曝光、CoWoS 封裝——這些不是買設備就能做到的</li>
+        <li>台積電在 5nm 世代累積了 4 年量產經驗，3nm 2 年，這些製程 tuning 的 know-how 是對手無法速成的</li>
+    </ul>
+
+    <p><strong>Buffett Agent 護城河評分：9/10</strong>（修正版，非 10/10）</p>
+    <p><strong>扣 1 分的原因：</strong>Samsung 在 3nm GAA 製程上是真實的競爭者，且中國的 SMHC（中芯國際）雖然落後但在成熟製程上以價格競爭。「接近壟斷」不等於「壟斷」，巴菲特會要求保留這個謙遜的修正。</p>
+
+    <h3>🤖 Munger Agent：多模型思維分析</h3>
+    <p><strong>Prompt 邏輯：</strong>「你是查理·芒格。用你的多元思維模型（mental models）分析這間公司。至少使用 4 個不同學科的模型。重點不在於找出優點，而在於找出你會犯的錯誤。」</p>
+
+    <p><strong>Munger Agent 的分析輸出：</strong></p>
+
+    <p><strong>模型 1：規模優勢 → 結論：強，但遞減中</strong></p>
+    <p>台積電的規模優勢在 7nm 以下節點非常明顯，但在 28nm 以上成熟製程，SMHC 和 UMC 的競爭讓台積電的定價權減弱。<em>芒格會問：規模優勢在哪些節點最強？在哪些節點正在流失？</em></p>
+
+    <p><strong>模型 2：路徑依賴 → 結論：台積電的客戶被鎖定了</strong></p>
+    <p>一旦客戶的晶片設計針對台積電的 PDK（製程設計套件）做了優化，換到另一家代工廠意味著重新設計。這是真實的轉換成本。但芒格會追問：<em>如果客戶的下一代晶片選擇 Intel Foundry 或 Samsung 呢？</em>——答案是，目前看起來不太可能，但不是零機率。</p>
+
+    <p><strong>模型 3：地緣政治 → 結論：最大風險，但不確定</strong></p>
+    <p>台積電 90%+ 的先進產能在台灣。如果台海發生衝突，即使不摧毀工廠，供應鏈中斷本身就能讓全球科技業停擺。芒格會說：<em>「這是我無法量化的風險，所以我不假裝能。」</em></p>
+    <p>台積電正在亞利桑那、熊本、德勒斯登建廠以分散風險，但海外產能在 2027 年前不會超過總產能的 15%。這部分是緩解，不是解決。</p>
+
+    <p><strong>模型 4：反向思考 → 「什麼會讓台積電失敗？」</strong></p>
+    <ul>
+        <li>先進封裝（CoWoS）產能無法跟上 AI 晶片需求 → 客戶被迫自建封裝 → 台積電失去差異化</li>
+        <li>Samsung 3nm GAA 良率突破 → 蘋果分流 → 台積電失去獨家地位</li>
+        <li>地緣衝突 → 即使沒有物理損壞，客戶基於風險管理被迫雙重採購</li>
+    </ul>
+    <p>芒格的結論：<em>「台積電是我見過最接近不可擊敗的公司之一，但『接近』和『不可』之間的差距，在地緣政治面前可能瞬間歸零。」</em></p>
+
+    <h3>🤖 Lynch Agent：成長性分析</h3>
+    <p><strong>Prompt 邏輯：</strong>「你是彼得·林奇。分析這間公司的成長性。使用 PEG 比率、成長來源分析、以及你的『十倍股』判斷框架。數據必須具體。」</p>
+
+    <p><strong>Lynch Agent 的分析輸出：</strong></p>
+
+    <p><strong>成長來源拆解：</strong></p>
+    <table>
+        <thead>
+            <tr><th>成長驅動</th><th>2024 貢獻</th><th>可持續性</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>HPC（含 AI 加速器）</td><td>營收占比 51%，YoY +超過 100%</td><td>高——AI 訓練/推論需求仍在爆發期</td></tr>
+            <tr><td>智慧手機</td><td>營收占比 34%</td><td>中——換機週期穩定，但非高增長</td></tr>
+            <tr><td>物聯網 / 車用 / DCE</td><td>合計約 15%</td><td>中——車用成長快但基數小</td></tr>
+        </tbody>
+    </table>
+    <p><em>來源：TSMC 2024 Q4 法說會簡報，各平台營收占比</em></p>
+
+    <p><strong>PEG 比率計算：</strong></p>
+    <ul>
+        <li>2024 EPS：NT$45.25</li>
+        <li>市場預期 2025 EPS：約 NT$55-60（分析師共識，基於 AI 需求持續）</li>
+        <li>預估 EPS 增長率：約 25-35%</li>
+        <li>假設分析日股價 NT$1,080（示意，非即時報價），Forward P/E ≈ 18-19.6</li>
+        <li>PEG = P/E ÷ EPS 增長率 = 19 ÷ 30 ≈ <strong>0.63</strong></li>
+    </ul>
+    <p>Lynch 的判斷：<em>「PEG &lt; 1 就是便宜。0.63 是相當有吸引力的數字。但要注意——這依賴於 30% 的 EPS 增長能否實現。如果 AI 需求在 2026 放緩，PEG 會瞬間變貴。」</em></p>
+
+    <h3>🤖 Graham Agent：安全邊際分析</h3>
+    <p><strong>Prompt 邏輯：</strong>「你是班傑明·格雷厄姆。用你的量化框架分析這間公司的安全邊際。計算淨流動資產、本益比、本淨比。重點：找出價格與價值的差距。」</p>
+
+    <p><strong>Graham Agent 的分析輸出：</strong></p>
+    <table>
+        <thead>
+            <tr><th>格雷厄姆指標</th><th>標準</th><th>台積電</th><th>判斷</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>本益比 (P/E)</td><td>&lt; 15 為安全</td><td>~24（TTM，基於 2024 EPS）</td><td>❌ 偏高</td></tr>
+            <tr><td>本淨比 (P/B)</td><td>&lt; 1.5 為安全</td><td>~8-9</td><td>❌ 遠超標準</td></tr>
+            <tr><td>淨流動資產</td><td>市值 &lt; 2/3 淨流動資產</td><td>市值遠超淨流動資產</td><td>❌ 不符合</td></tr>
+            <tr><td>股息殖利率</td><td>有配息即可</td><td>~1.4%</td><td>✅ 有，但偏低</td></tr>
+        </tbody>
+    </table>
+
+    <p>Graham 的判斷：<em>「用我的原始標準，台積電的估值完全不滿足安全邊際。P/B 8-9 在我的框架裡是『投機級』。但我要誠實說——我的標準是 1949 年定的，當時沒有這種毛利率 56%、ROE 39% 的壟斷型科技公司。用我的框架看台積電，結論是『好公司，但太貴』。」</em></p>
+
+    <div class="pull-quote">
+        「格雷厄姆會說太貴，林奇會說 PEG 便宜，巴菲特會說護城河夠深，芒格會說地緣風險不可量化。這四個意見全部都是對的——差別在於你用什麼時間尺度。」
+    </div>
+
+    <h2>第三步：六關<em>檢驗</em></h2>
+    <p>四大師分析完畢後，投資特工引擎框架的最後一步是「買入六關檢驗」：</p>
+    <table>
+        <thead>
+            <tr><th>#</th><th>關卡</th><th>台積電</th><th>判斷</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>1</td><td>財務是否過關？</td><td>7 項中 6 項明確通過，1 項有波動但已恢復</td><td>✅</td></tr>
+            <tr><td>2</td><td>護城河是否寬？</td><td>Buffett Agent 評 9/10，三層護城河</td><td>✅</td></tr>
+            <tr><td>3</td><td>成長是否持續？</td><td>HPC +100% YoY，PEG ≈ 0.63，AI 需求仍在爆發</td><td>✅</td></tr>
+            <tr><td>4</td><td>估值是否合理？</td><td>Graham Agent 判定偏貴，P/E 24、P/B 8-9</td><td>⚠️ 有爭議</td></tr>
+            <tr><td>5</td><td>管理層是否可信？</td><td>魏哲家接任 CEO，法說會指引一向準確</td><td>✅</td></tr>
+            <tr><td>6</td><td>鏡子測試：你真的理解這門生意嗎？</td><td>能解釋 CoWoS 為什麼重要嗎？GAA 和 FinFET 的差異？</td><td>需自評</td></tr>
+        </tbody>
+    </table>
+
+    <h2>第四步：綜合<em>評分與推導</em></h2>
+    <p>以下是投資特工引擎的綜合評分，<strong>每個分數都有推導依據</strong>，不是憑感覺打的：</p>
+    <table>
+        <thead>
+            <tr><th>項目</th><th>評分</th><th>推導依據</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>財務品質</td><td>9/10</td><td>ROE 39%、毛利率 56% 上升中，但 2023 營收下滑 -8.7% 是真實波動</td></tr>
+            <tr><td>護城河</td><td>9/10</td><td>先進製程 ~90% 市占（非 100%），三層護城河，但 Samsung GAA 是真實競爭者</td></tr>
+            <tr><td>成長性</td><td>8/10</td><td>HPC +100% YoY、PEG 0.63 很吸引人，但高度依賴 AI 需求持續——如果放緩，增長會降速</td></tr>
+            <tr><td>安全邊際</td><td>4/10</td><td>P/E 24、P/B 8-9，Graham 標準完全不合格。目前價格不便宜</td></tr>
+            <tr><td>管理層</td><td>8/10</td><td>法說會指引準確度高，但接班人計畫的長期不確定性存在</td></tr>
+            <tr><td>地緣風險</td><td>?</td><td>不可量化。芒格 Agent 說「不假裝能」。海外建廠是緩解非解決</td></tr>
+            <tr><td><strong>加權總分</strong></td><td><strong>7.6/10</strong></td><td>扣分主要來自估值和地緣風險</td></tr>
+        </tbody>
+    </table>
+
+    <p>注意這個分數比之前版本的「9.5/10」低很多。<strong>這是故意的</strong>——之前的分數沒有推導過程，是典型的「AI 給了好分數但不知道為什麼」。這次每個分數都可以追溯到具體數據，而數據顯示台積電雖然是頂級公司，但估值和地緣風險是真實的扣分項。</p>
+
+    <h2>結論：該<em>買嗎</em>？</h2>
+    <p>投資特工引擎框架的最終判斷不是「買/不買」的二元結論，而是一個<strong>條件式建議</strong>：</p>
+
+    <blockquote>
+        台積電是「護城河頂級 + 成長強勁 + 估值偏貴 + 地緣風險不可量化」的組合。<br><br>
+        如果你的投資期限是 10 年以上，台積電的護城河和 AI 驅動的成長大概率會讓你獲利豐厚。<br><br>
+        但如果你要求安全邊際，現在的價格（P/E ~24）不符合 Graham 的標準。紀律的做法是：<em>分批買入，等待回檔加倉，不要一次 all-in</em>。
+        <cite>—投資特工引擎綜合報告</cite>
+    </blockquote>
+
+    <h2>投資特工引擎的<em>局限</em></h2>
+    <p>最後，誠實面對這個框架的局限：</p>
+    <ul>
+        <li><strong>地緣風險無法量化</strong>——AI 可以列出風險，但無法給出機率。台海衝突是 0.1% 還是 5%？沒人知道。</li>
+        <li><strong>數據有滯後</strong>——分析基於已發布的財報，但市場定價的是未來。等到 2024 年報出來，股價可能已經反映了。</li>
+        <li><strong>四大師框架本身有偏見</strong>——巴菲特和格雷厄姆都活在不有科技壟斷公司的年代。用 1949 年的標準看 2026 年的台積電，本質上有時代錯位。</li>
+        <li><strong>AI 模擬不等於真的大師</strong>——LLM 能模擬巴菲特的「推理風格」，但無法模擬他 60 年投資經驗帶來的直覺。這個框架是輔助思考的工具，不是替代思考。</li>
+    </ul>
+
+    <p><em>免責聲明：以上分析僅為個人研究分享與 AI 實驗記錄，不構成投資建議。所有財務數據來自台積電公開法說會簡報與年報，但可能存在解讀誤差。投資有風險，請自行做好研究並諮詢專業顧問。</em></p>
+</article>
+    <aside class="toc-sidebar">
+        <div class="toc-title">目錄</div>
+        <div class="toc-list" id="tocList"></div>
+    </aside>
+</div>
+
+<!-- ===== Post End ===== -->
+<div class="post-end">
+    <div class="post-end-mark">§</div>
+    <div class="post-tags">
+        <span class="post-tag">市場資訊</span>
+        <span class="post-tag">AI 投資</span>
+        <span class="post-tag">投資特工引擎</span>
+    </div>
+</div>
+
+<!-- ===== Share ===== -->
+<div class="share-block">
+    <span class="share-label">分享</span>
+    <div class="share-buttons">
+        <button class="share-btn" data-share="twitter" aria-label="分享到 Twitter/X">X</button>
+        <button class="share-btn" data-share="facebook" aria-label="分享到 Facebook">f</button>
+        <button class="share-btn" data-share="linkedin" aria-label="分享到 LinkedIn">in</button>
+        <button class="share-btn" data-share="copy" aria-label="複製連結">link</button>
+    </div>
+</div>
+
+<!-- ===== Post Nav ===== -->
+<div class="post-nav">
+    <a href="investment-agent-engine.html">
+        <span class="nav-label">← 上一篇</span>
+        <span class="nav-title">投資特工引擎：用四個 AI 代理人模擬巴菲特、芒格、彼得·林奇與格雷厄姆</span>
+    </a>
+    <a href="#" style="visibility:hidden;">
+        <span class="nav-label">下一篇 →</span>
+        <span class="nav-title">敬請期待</span>
+    </a>
+</div>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <span class="logo-mark">投資特工</span>
+                <p>用 AI Agent 重新定義投資。分享智能投資方法、市場資訊與 AI 驅動的投資策略。</p>
+            </div>
+            <div class="footer-col">
+                <h4>導覽</h4>
+                <ul>
+                    <li><a href="../index.html">首頁</a></li>
+                    <li><a href="../blog.html">文章</a></li>
+                    <li><a href="../about.html">關於</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>分類</h4>
+                <ul>
+                    <li><a href="../blog.html?tag=ai">AI 投資</a></li>
+                    <li><a href="../blog.html?tag=agent">AI Agent</a></li>
+                    <li><a href="../blog.html?tag=market">市場資訊</a></li>
+                    <li><a href="../blog.html?tag=tutorial">教學</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>關注</h4>
+                <ul>
+                    <li><a href="#">GitHub</a></li>
+                    <li><a href="#">Twitter / X</a></li>
+                    <li><a href="#">RSS</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 投資特工 Investment Agent</span>
+            <span class="mono">v2.0 · noir editorial</span>
+        </div>
+    </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop">↑</button>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

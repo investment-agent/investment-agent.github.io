@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文章標題 — 投資特工</title>
+    <meta name="description" content="文章描述">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="reading-progress"></div>
+
+<div class="grain"></div>
+<div class="vignette"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- ===== Navigation ===== -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="../index.html" class="nav-logo">
+            <span class="logo-mark">投資特工</span>
+            <span class="logo-sub">Investment Agent</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="../index.html">首頁</a></li>
+            <li><a href="../blog.html">文章</a></li>
+            <li><a href="../about.html">關於</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle">☰</button>
+    </div>
+</nav>
+
+<!-- ===== Post Hero ===== -->
+<header class="post-hero">
+    <div class="post-hero-inner">
+        <span class="label">AI 投資</span>
+        <h1>你的文章<em>標題</em></h1>
+        <p class="lede">文章前言，用一兩句話吸引讀者繼續看下去。這裡是斜體的引言段落。</p>
+        <div class="post-meta-row">
+            <span class="mono">2026.07.03</span>
+            <span>·</span>
+            <span>5 min read</span>
+            <span>·</span>
+            <span>投資特工</span>
+        </div>
+    </div>
+</header>
+
+<!-- ===== Post Body ===== -->
+<div class="post-layout">
+<article class="post-body">
+    <p>第一段正文。注意首字母會自動變成金色大寫 drop cap。用一兩句話設定場景，讓讀者知道接下來要講什麼。</p>
+
+    <h2>第一個段落標題</h2>
+    <p>正文內容。支援 <code>行內程式碼</code>、<strong>粗體</strong>、<em>斜體</em> 等格式。斜體會自動用衬線體呈現，有編輯感。</p>
+
+    <h3>小標題</h3>
+    <p>更多內容...</p>
+
+    <ul>
+        <li>條列項目一</li>
+        <li>條列項目二</li>
+        <li>條列項目三</li>
+    </ul>
+
+    <blockquote>
+        這是引用區塊，適合放名言或重點語句。用衬線斜體呈現，像雜誌裡的 pull quote。
+        <cite>— 來源</cite>
+    </blockquote>
+
+    <div class="pull-quote">
+        「這是更大的 pull quote，用來強調文章中最重要的一句話。」
+    </div>
+
+    <h2>表格範例</h2>
+    <table>
+        <thead>
+            <tr><th>欄位一</th><th>欄位二</th><th>欄位三</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>資料</td><td>資料</td><td>資料</td></tr>
+            <tr><td>資料</td><td>資料</td><td>資料</td></tr>
+        </tbody>
+    </table>
+
+    <h2>程式碼區塊範例</h2>
+    <pre><code>// 這是程式碼區塊
+function analyze(stock) {
+    return aiAgent.deepAnalyze(stock);
+}</code></pre>
+
+    <h2>結論</h2>
+    <p>文章結語。</p>
+</article>
+    <aside class="toc-sidebar">
+        <div class="toc-title">目錄</div>
+        <div class="toc-list" id="tocList"></div>
+    </aside>
+</div>
+
+<!-- ===== Post End ===== -->
+<div class="post-end">
+    <div class="post-end-mark">§</div>
+    <div class="post-tags">
+        <span class="post-tag">AI 投資</span>
+        <span class="post-tag">Agent</span>
+    </div>
+</div>
+
+<!-- ===== Share ===== -->
+<div class="share-block">
+    <span class="share-label">分享</span>
+    <div class="share-buttons">
+        <button class="share-btn" data-share="twitter" aria-label="分享到 Twitter/X">X</button>
+        <button class="share-btn" data-share="facebook" aria-label="分享到 Facebook">f</button>
+        <button class="share-btn" data-share="linkedin" aria-label="分享到 LinkedIn">in</button>
+        <button class="share-btn" data-share="copy" aria-label="複製連結">link</button>
+    </div>
+</div>
+
+<!-- ===== Post Nav ===== -->
+<div class="post-nav">
+    <a href="#">
+        <span class="nav-label">← 上一篇</span>
+        <span class="nav-title">上一篇文章標題</span>
+    </a>
+    <a href="#">
+        <span class="nav-label">下一篇 →</span>
+        <span class="nav-title">下一篇文章標題</span>
+    </a>
+</div>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <span class="logo-mark">投資特工</span>
+                <p>用 AI Agent 重新定義投資。分享智能投資方法、市場資訊與 AI 驅動的投資策略。</p>
+            </div>
+            <div class="footer-col">
+                <h4>導覽</h4>
+                <ul>
+                    <li><a href="../index.html">首頁</a></li>
+                    <li><a href="../blog.html">文章</a></li>
+                    <li><a href="../about.html">關於</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>分類</h4>
+                <ul>
+                    <li><a href="../blog.html?tag=ai">AI 投資</a></li>
+                    <li><a href="../blog.html?tag=agent">AI Agent</a></li>
+                    <li><a href="../blog.html?tag=market">市場資訊</a></li>
+                    <li><a href="../blog.html?tag=tutorial">教學</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>關注</h4>
+                <ul>
+                    <li><a href="#">GitHub</a></li>
+                    <li><a href="#">Twitter / X</a></li>
+                    <li><a href="#">RSS</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 投資特工 Investment Agent</span>
+            <span class="mono">v2.0 · noir editorial</span>
+        </div>
+    </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop">↑</button>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

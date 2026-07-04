@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>關於 — 投資特工</title>
+    <meta name="description" content="關於投資特工 — 一個用 AI Agent 重新定義投資的實驗。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="vignette"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- ===== Navigation ===== -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+            <span class="logo-mark">投資特工</span>
+            <span class="logo-sub">Investment Agent</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">首頁</a></li>
+            <li><a href="blog.html">文章</a></li>
+            <li><a href="about.html" class="active">關於</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle">☰</button>
+    </div>
+</nav>
+
+<!-- ===== Page Header ===== -->
+<header class="page-header">
+    <div class="page-header-inner">
+        <span class="label">Colophon</span>
+        <h1>關於<em>特工</em></h1>
+        <p class="sub">一個用 AI Agent 重新定義投資的實驗。</p>
+    </div>
+</header>
+
+<!-- ===== About Body ===== -->
+<section class="about-body">
+    <p class="lead reveal">
+        我不是什麼金融專家。我只是一個相信 AI 能讓投資變得更理性、更透明、更有趣的人。
+    </p>
+
+    <h2 class="reveal">這是什麼<em>地方</em>？</h2>
+    <p class="reveal">
+        「投資特工」是一個個人部落格，記錄我用 AI Agent 進行投資分析的過程。這裡沒有明牌、沒有保證獲利的公式，
+        只有一個又一個的實驗：用 LLM 模擬巴菲特的思維分析公司、用程式化方式篩選股票、用 AI 追蹤供應鏈瓶頸。
+    </p>
+    <p class="reveal">
+        每篇文章都是一次探索的記錄。可能對，可能錯，但一定有跡可循。
+    </p>
+
+    <h2 class="reveal">為什麼用 <em>AI</em>？</h2>
+    <p class="reveal">
+        因為人類的注意力是有限的，情緒是不穩定的，偏見是不可避免的。AI Agent 不會取代你的判斷，
+        但它可以成為你的第二雙眼睛 — 不疲倦地閱讀財報、不情緒化地分析數據、不偏見地呈現事實。
+    </p>
+    <p class="reveal">
+        最終的決策權永遠在你手上。AI 是工具，不是神諭。
+    </p>
+
+    <!-- Principles -->
+    <h2 class="reveal">七個<em>原則</em></h2>
+    <div class="principles reveal">
+        <div class="principle">
+            <div class="pnum">I</div>
+            <div>
+                <h3>論文優先</h3>
+                <p>每筆投資都必須有明確的論文支撐。沒有論文的投資，只是賭博。</p>
+            </div>
+        </div>
+        <div class="principle">
+            <div class="pnum">II</div>
+            <div>
+                <h3>數據說話</h3>
+                <p>用數據驗證直覺，而不是用直覺篩選數據。</p>
+            </div>
+        </div>
+        <div class="principle">
+            <div class="pnum">III</div>
+            <div>
+                <h3>紀律至上</h3>
+                <p>系統化流程的目的不是限制自由，而是在恐慌和貪婪時守住理性。</p>
+            </div>
+        </div>
+        <div class="principle">
+            <div class="pnum">IV</div>
+            <div>
+                <h3>風險先行</h3>
+                <p>先想清楚會虧多少，再想能賺多少。活著比什麼都重要。</p>
+            </div>
+        </div>
+        <div class="principle">
+            <div class="pnum">V</div>
+            <div>
+                <h3>持續進化</h3>
+                <p>市場在變，策略也要變。回測、覆盤、修正 — 永遠不要停止學習。</p>
+            </div>
+        </div>
+        <div class="principle">
+            <div class="pnum">VI</div>
+            <div>
+                <h3>透明記錄</h3>
+                <p>對的和錯的都記下來。不刪除舊文章，不後悔修改判斷 — 這是實驗的日誌。</p>
+            </div>
+        </div>
+        <div class="principle">
+            <div class="pnum">VII</div>
+            <div>
+                <h3>不是建議</h3>
+                <p>這裡的一切都是實驗記錄，不是投資建議。你的錢，你的決定。</p>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="reveal">用什麼<em>工具</em>？</h2>
+    <p class="reveal">以下是我在實驗中使用的工具和方法：</p>
+    <div class="method-tags reveal">
+        <span class="method-tag">LLM Agents</span>
+        <span class="method-tag">Multi-Agent Debate</span>
+        <span class="method-tag">Python</span>
+        <span class="method-tag">Financial APIs</span>
+        <span class="method-tag">Prompt Engineering</span>
+        <span class="method-tag">Backtesting</span>
+        <span class="method-tag">Supply Chain Analysis</span>
+        <span class="method-tag">Sentiment Analysis</span>
+        <span class="method-tag">RAG</span>
+        <span class="method-tag">Thesis Tracking</span>
+    </div>
+
+    <!-- Ornament rule -->
+    <div class="ornament-rule reveal">
+        <div class="line"></div>
+        <span class="mark">❦</span>
+        <div class="line"></div>
+    </div>
+
+    <p class="lead reveal" style="text-align: center;">
+        感謝你的閱讀。<br>如果你也對 AI 投資感興趣，歡迎一起交流。
+    </p>
+</section>
+
+<!-- ===== Subscribe ===== -->
+<section class="subscribe-block">
+    <div class="subscribe-inner reveal">
+        <span class="label">Newsletter</span>
+        <h2>訂閱<em>電子報</em></h2>
+        <p>第一時間收到最新 AI 投資文章與市場分析。</p>
+        <form class="subscribe-form" id="subscribeForm">
+            <input type="email" placeholder="your@email.com" required>
+            <button type="submit">訂閱 →</button>
+        </form>
+    </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <span class="logo-mark">投資特工</span>
+                <p>用 AI Agent 重新定義投資。分享智能投資方法、市場資訊與 AI 驅動的投資策略。</p>
+            </div>
+            <div class="footer-col">
+                <h4>導覽</h4>
+                <ul>
+                    <li><a href="index.html">首頁</a></li>
+                    <li><a href="blog.html">文章</a></li>
+                    <li><a href="about.html">關於</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>分類</h4>
+                <ul>
+                    <li><a href="blog.html?tag=ai">AI 投資</a></li>
+                    <li><a href="blog.html?tag=agent">AI Agent</a></li>
+                    <li><a href="blog.html?tag=market">市場資訊</a></li>
+                    <li><a href="blog.html?tag=tutorial">教學</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>關注</h4>
+                <ul>
+                    <li><a href="#">GitHub</a></li>
+                    <li><a href="#">Twitter / X</a></li>
+                    <li><a href="#">RSS</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 投資特工 Investment Agent</span>
+            <span class="mono">v2.0 · noir editorial</span>
+        </div>
+    </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop">↑</button>
+
+<script src="js/main.js"></script>
+</body>
+</html>

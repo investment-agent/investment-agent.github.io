@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文章 — 投資特工</title>
+    <meta name="description" content="AI 投資方法、AI Agent 投資實戰、市場資訊分析 — 投資特工文章列表">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="vignette"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- ===== Navigation ===== -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+            <span class="logo-mark">投資特工</span>
+            <span class="logo-sub">Investment Agent</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">首頁</a></li>
+            <li><a href="blog.html" class="active">文章</a></li>
+            <li><a href="about.html">關於</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle">☰</button>
+    </div>
+</nav>
+
+<!-- ===== Page Header ===== -->
+<header class="page-header">
+    <div class="page-header-inner">
+        <span class="label">Dispatches</span>
+        <h1>特工<em>文章</em></h1>
+        <p class="sub">AI 投資方法 · AI Agent 實戰 · 市場資訊分析</p>
+    </div>
+</header>
+
+<!-- ===== Filter Bar ===== -->
+<div class="filter-bar">
+    <div class="filter-tags" id="tagFilter">
+        <button class="active" data-tag="all">全部 <span class="count" id="count-all"></span></button>
+        <button data-tag="ai">AI 投資 <span class="count" id="count-ai"></span></button>
+        <button data-tag="agent">AI Agent <span class="count" id="count-agent"></span></button>
+        <button data-tag="market">市場資訊 <span class="count" id="count-market"></span></button>
+        <button data-tag="tutorial">教學 <span class="count" id="count-tutorial"></span></button>
+    </div>
+    <div class="search-inline">
+        <input type="text" id="searchInput" placeholder="搜尋文章...">
+        <span class="icon">⌕</span>
+    </div>
+</div>
+
+<!-- ===== Article Grid ===== -->
+<section style="padding: 0;">
+    <div class="article-grid" id="blogGrid">
+        <!-- JS populated -->
+    </div>
+    <div class="no-results" id="noResults" style="display: none;">
+        <div class="mark">∅</div>
+        <p>找不到符合條件的文章<br>試試其他關鍵字或標籤</p>
+    </div>
+</section>
+
+<!-- ===== Subscribe ===== -->
+<section class="subscribe-block">
+    <div class="subscribe-inner reveal">
+        <span class="label">Newsletter</span>
+        <h2>訂閱<em>電子報</em></h2>
+        <p>第一時間收到最新 AI 投資文章與市場分析。</p>
+        <form class="subscribe-form" id="subscribeForm">
+            <input type="email" placeholder="your@email.com" required>
+            <button type="submit">訂閱 →</button>
+        </form>
+    </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <span class="logo-mark">投資特工</span>
+                <p>用 AI Agent 重新定義投資。分享智能投資方法、市場資訊與 AI 驅動的投資策略。</p>
+            </div>
+            <div class="footer-col">
+                <h4>導覽</h4>
+                <ul>
+                    <li><a href="index.html">首頁</a></li>
+                    <li><a href="blog.html">文章</a></li>
+                    <li><a href="about.html">關於</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>分類</h4>
+                <ul>
+                    <li><a href="blog.html?tag=ai">AI 投資</a></li>
+                    <li><a href="blog.html?tag=agent">AI Agent</a></li>
+                    <li><a href="blog.html?tag=market">市場資訊</a></li>
+                    <li><a href="blog.html?tag=tutorial">教學</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>關注</h4>
+                <ul>
+                    <li><a href="#">GitHub</a></li>
+                    <li><a href="#">Twitter / X</a></li>
+                    <li><a href="#">RSS</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 投資特工 Investment Agent</span>
+            <span class="mono">v2.0 · noir editorial</span>
+        </div>
+    </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop">↑</button>
+
+<script src="js/main.js"></script>
+</body>
+</html>
